@@ -329,3 +329,20 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
   .gallery-dialog-header, .gallery-controls { padding-inline: 8px; }
   .gallery-controls { gap: 7px; }
 }
+
+@media (min-width: 1020px) {
+  .news-grid-monthly { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .news-grid-monthly .news-card:not(.news-card-featured) :is(h2, h3) { font-size: clamp(2rem, 3vw, 2.6rem); }
+}
+.december-cover > img { object-position: 56% 42%; }
+.december-hero { margin-top: 30px; }
+.december-hero img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 42%; }
+.december-species { margin-top: 16px; }
+.article-test-note {
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.article-test-note .eyebrow { color: var(--accent); margin-bottom: 6px; }

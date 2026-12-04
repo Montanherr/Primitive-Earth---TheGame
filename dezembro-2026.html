@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131713">
+  <meta name="description" content="Veja o novo visual do T‑Rex, os ajustes no Ceratosaurus e o que está em avaliação na versão experimental para Android.">
+  <title>Dezembro de 2026 · Primitive Earth</title>
+  <link rel="icon" href="media/pe-icon.png" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="site-content.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="index.html#top" aria-label="Primitive Earth">
+        <span class="brand-mark" aria-hidden="true">PE</span>
+        <span>Primitive <strong>Earth</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal" data-i18n-label="navigation">
+        <a href="index.html#dinossauros" data-i18n="nav_species">Jogáveis</a>
+        <a href="atualizacoes.html" data-i18n="nav_updates" aria-current="location">Atualizações</a>
+        <a href="index.html#galeria" data-i18n="nav_gallery">Galeria</a>
+        <a href="index.html#sobre" data-i18n="nav_about">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <select id="languageSelect" aria-label="Idioma" data-i18n-label="language">
+          <option value="pt" selected>PT-BR</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+        <a class="button header-beta" href="beta.html" data-i18n="nav_beta">Beta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <article class="page-width article-page">
+      <a class="text-link article-back" href="atualizacoes.html" data-i18n="dec_back">Todas as atualizações</a>
+      <header class="article-heading">
+        <time datetime="2026-12" data-i18n="dec_date">Dezembro de 2026</time>
+        <h1 data-i18n="dec_title">Novo T‑Rex, Ceratosaurus e teste mobile</h1>
+        <p class="lead" data-i18n="dec_summary">Veja o novo visual do T‑Rex, os ajustes no Ceratosaurus e o que está em avaliação na versão experimental para Android.</p>
+      </header>
+      <figure class="article-figure december-hero">
+        <a href="media/t-rex-dezembro-2026.webp">
+          <img src="media/t-rex-dezembro-2026.webp" width="900" height="620" fetchpriority="high"
+            alt="Novo modelo do T‑Rex do Primitive Earth visto de três quartos, com a íris âmbar e as escamas em destaque." data-i18n-alt="dec_rex_alt">
+        </a>
+        <figcaption data-i18n="dec_rex_caption">Novo modelo do T‑Rex, renderizado com os materiais do jogo.</figcaption>
+      </figure>
+      <div class="article-body">
+        <section>
+          <h2 data-i18n="dec_rex_title">O novo T‑Rex</h2>
+          <p data-i18n="dec_rex_body">O T‑Rex ganhou um novo modelo, com pele mais detalhada e olhos que acompanham o olhar e piscam. A caminhada e a corrida receberam ajustes na transição entre a coxa e o ventre.</p>
+        </section>
+        <section>
+          <h2 data-i18n="dec_cerato_title">Ceratosaurus</h2>
+          <p data-i18n="dec_cerato_body">Os pesos da malha foram ajustados na região do quadril para que a pele acompanhe melhor o movimento das pernas durante a caminhada e a corrida.</p>
+          <figure class="article-figure december-species">
+            <a href="media/ceratosaurus-dezembro-2026.webp">
+              <img src="media/ceratosaurus-dezembro-2026.webp" width="1248" height="780" loading="lazy"
+                alt="Ceratosaurus do Primitive Earth visto de três quartos, com o chifre nasal e a pele manchada em destaque." data-i18n-alt="dec_cerato_alt">
+            </a>
+            <figcaption data-i18n="dec_cerato_caption">Ceratosaurus, renderizado com o modelo e as texturas do jogo.</figcaption>
+          </figure>
+        </section>
+        <section class="article-test-note" aria-labelledby="mobile-test-title">
+          <p class="eyebrow" data-i18n="dec_mobile_status">Em teste · Android</p>
+          <h2 id="mobile-test-title" data-i18n="dec_mobile_title">Primeiros testes no celular</h2>
+          <p data-i18n="dec_mobile_body">A versão experimental para Android está sendo avaliada com foco nos controles por toque, na leitura da interface e no desempenho em diferentes aparelhos.</p>
+          <p data-i18n="dec_mobile_availability">O beta disponível para download é para Windows. A versão para Android segue em teste, sem data de lançamento público anunciada.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer" id="community">
+    <div class="page-width footer-inner">
+      <a class="brand" href="index.html#top"><span class="brand-mark" aria-hidden="true">PE</span><span>Primitive <strong>Earth</strong></span></a>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@primitive-earth" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://discord.gg/87vQR5QtP" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+      <small data-i18n="footer_rights">Todos os direitos reservados.</small>
+    </div>
+  </footer>
+</body>
+</html>
