@@ -346,3 +346,15 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
   background: var(--surface);
 }
 .article-test-note .eyebrow { color: var(--accent); margin-bottom: 6px; }
+
+.december-marine-figure {
+  display: block; padding: clamp(12px, 4vw, 34px); border: 1px solid var(--line); border-radius: 4px;
+  background: radial-gradient(ellipse at 56% 55%, #2a4840, #182d28 66%, #14231e);
+}
+.december-marine-figure img { border: 0; filter: drop-shadow(0 8px 14px #0d1714b0); }
+.december-carcass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.december-carcass-grid a { display: block; }
+.december-carcass-grid [data-i18n-alt="dec_carcass_bones_alt"] { filter: brightness(1.45); }
+@media (max-width: 640px) {
+  .december-carcass-grid { grid-template-columns: minmax(0, 1fr); }
+}
