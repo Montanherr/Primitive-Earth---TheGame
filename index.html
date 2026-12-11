@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131713">
-  <meta name="description" content="Primitive Earth é um jogo de sobrevivência pré-histórica para Windows. Conheça as espécies jogáveis e acompanhe as atualizações do beta.">
+  <meta name="description" content="Primitive Earth é um jogo de sobrevivência pré-histórica. Conheça as espécies jogáveis e baixe a beta de testes para Windows e Android.">
   <title>Primitive Earth</title>
   <link rel="icon" href="media/pe-icon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,18 +42,28 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero-image" src="media/sol-na-floresta.webp" alt="" fetchpriority="high" width="1349" height="624">
+      <div class="hero-scenes" aria-hidden="true">
+        <img class="hero-image" src="media/diabloceratops-por-do-sol.webp" alt="" fetchpriority="high" width="1251" height="831">
+        <img class="hero-image hero-image-night" src="media/diabloceratops-noite.webp" alt="" fetchpriority="low" width="1427" height="741">
+      </div>
       <div class="page-width hero-inner">
-        <p class="eyebrow hero-kicker" data-i18n="hero_kicker">Sobrevivência pré-histórica para Windows</p>
-        <h1 id="hero-title"><span data-i18n="hero_line1">Sobreviva ao</span><strong data-i18n="hero_line2">mundo primitivo.</strong></h1>
+        <p class="eyebrow hero-kicker" data-i18n="hero_kicker">Para Windows e Android</p>
+        <h1 id="hero-title">
+          <span data-i18n="hero_line1">Sobreviva na</span>
+          <strong data-i18n="hero_line2">pré-história.</strong>
+        </h1>
         <p class="hero-lead" data-i18n="hero_lead">Escolha sua espécie, cresça de filhote a adulto e encontre seu lugar em um ecossistema onde cada margem, trilha e disputa por alimento conta.</p>
         <div class="button-row">
-          <a class="button button-primary" href="beta.html" data-i18n="btn_beta">Conhecer o beta</a>
+          <a class="button button-primary" href="beta.html" data-beta-dialog data-i18n="btn_beta">Baixar a beta</a>
           <a class="button button-ghost" href="#dinossauros"><span data-i18n="hero_species">Conhecer as espécies</span><span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta">
           <span data-i18n="hero_modes">Singleplayer e multiplayer</span>
           <a href="media/purussaurus-gameplay.mp4" data-gameplay-link data-i18n="watch_gameplay">Ver gameplay do Purussaurus ↗</a>
+        </div>
+        <div class="hero-scene-controls" hidden>
+          <button type="button" class="button button-ghost" data-hero-next data-i18n="hero_scene_next">Trocar foto</button>
+          <button type="button" class="button button-ghost" data-hero-playback data-i18n="hero_scene_pause">Pausar rotação</button>
         </div>
       </div>
     </section>
@@ -147,12 +157,15 @@
               <p data-i18n="species_carnotaurus">Predador terrestre reconhecível pelos chifres acima dos olhos.</p>
             </div>
           </article>
-          <article class="species-card" data-diet="carnivore" data-habitat="land">
-            <div class="species-media"><img src="media/giganotosaurus.webp" alt="" width="404" height="134" loading="lazy"></div>
+          <article class="species-card" data-diet="herbivore" data-habitat="land">
+            <div class="species-media species-media-diabloceratops">
+              <img src="media/diabloceratops-adulto.webp" width="720" height="440" loading="lazy"
+                alt="Diabloceratops adulto visto de três quartos, com chifres longos e manchas claras nas laterais." data-i18n-alt="dec_diablo_alt">
+            </div>
             <div class="species-copy">
-              <p class="species-diet" data-i18n="diet_carnivore">Carnívoro</p>
-              <h3>Giganotosaurus</h3>
-              <p data-i18n="species_giganotosaurus">Grande carnívoro terrestre de mandíbulas alongadas.</p>
+              <p class="species-diet" data-i18n="diet_herbivore">Herbívoro</p>
+              <h3>Diabloceratops</h3>
+              <p data-i18n="species_diabloceratops">Herbívoro terrestre com chifres longos e uma gola óssea.</p>
             </div>
           </article>
           <article class="species-card" data-diet="carnivore" data-habitat="land">
@@ -180,12 +193,12 @@
         <article class="news-card news-card-featured">
           <a href="dezembro-2026.html">
             <div class="news-cover december-cover">
-              <img src="media/t-rex-dezembro-2026.webp" width="900" height="620" alt="" loading="lazy">
+              <img src="media/diabloceratops-adulto.webp" width="720" height="440" alt="" loading="lazy">
               <time datetime="2026-12" data-i18n="dec_date">Dezembro de 2026</time>
             </div>
             <div class="news-copy">
-              <h3 data-i18n="dec_title">Novo T‑Rex, Tylosaurus e testes de carcaça</h3>
-              <p data-i18n="dec_summary">Conheça o Tylosaurus, veja o novo T‑Rex e acompanhe o teste de carcaça do Ceratosaurus e os primeiros testes no Android.</p>
+              <h3 data-i18n="dec_title">Diabloceratops jogável, novo T‑Rex e Tylosaurus</h3>
+              <p data-i18n="dec_summary">Veja o Diabloceratops adulto, o novo visual do T‑Rex e o Tylosaurus. A atualização também traz o teste de carcaça do Ceratosaurus e a beta para Android.</p>
               <span class="text-link" aria-hidden="true" data-i18n="dec_read">Ler a atualização</span>
             </div>
           </a>
@@ -356,7 +369,7 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">PE</span><span>Primitive <strong>Earth</strong></span></a>
       <div class="footer-links">
         <a href="https://www.youtube.com/@primitive-earth" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-        <a href="https://discord.gg/87vQR5QtP" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="https://discord.gg/Faqd3YSav" target="_blank" rel="noopener noreferrer">Discord ↗</a>
       </div>
       <small data-i18n="footer_rights">Todos os direitos reservados.</small>
     </div>

@@ -193,7 +193,7 @@ There is currently no confirmed date for the Closed Beta. When new testing oppor
 
 While you wait, join the official Primitive Earth Discord community:
 
-https://discord.gg/87vQR5QtP
+https://discord.gg/Faqd3YSav
 
 On Discord you can:
 
@@ -412,7 +412,7 @@ Atualmente ainda não existe uma data confirmada para o Beta Fechado. Quando nov
 
 Enquanto isso, entre na comunidade oficial de Primitive Earth no Discord:
 
-https://discord.gg/87vQR5QtP
+https://discord.gg/Faqd3YSav
 
 No Discord você poderá:
 
@@ -631,7 +631,7 @@ Actualmente todavía no hay una fecha confirmada para la Beta Cerrada. Cuando ha
 
 Mientras esperas, únete a la comunidad oficial de Primitive Earth en Discord:
 
-https://discord.gg/87vQR5QtP
+https://discord.gg/Faqd3YSav
 
 En Discord podrás:
 
@@ -733,7 +733,7 @@ const destinationEmail =
 // ==========================================================
 
 const discordUrl =
-  "https://discord.gg/87vQR5QtP";
+  "https://discord.gg/Faqd3YSav";
 
 const youtubeUrl =
   "https://www.youtube.com/@primitive-earth";
