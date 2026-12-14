@@ -847,10 +847,11 @@ function setLanguage(lang) {
   updateLocalizedA11y();
 
 
-  localStorage.setItem(
-    "primitive-earth-language",
-    selected
-  );
+  try {
+    localStorage.setItem("primitive-earth-language", selected);
+  } catch {
+    // The language selector still works when storage is blocked.
+  }
 
 
   // ========================================================
@@ -1616,10 +1617,12 @@ newsletterForm?.addEventListener(
 // INITIAL LANGUAGE
 // ==========================================================
 
-const savedLanguage =
-  localStorage.getItem(
-    "primitive-earth-language"
-  );
+let savedLanguage;
+try {
+  savedLanguage = localStorage.getItem("primitive-earth-language");
+} catch {
+  // Fall back to the browser language.
+}
 
 
 const browserLanguage =

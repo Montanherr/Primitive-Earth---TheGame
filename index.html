@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131713">
-  <meta name="description" content="Primitive Earth é um jogo de sobrevivência pré-histórica. Conheça as espécies jogáveis e baixe a beta de testes para Windows e Android.">
+  <meta name="description" content="Primitive Earth é um jogo de sobrevivência pré-histórica. Conheça as espécies jogáveis e baixe a beta de testes para Windows.">
   <title>Primitive Earth</title>
   <link rel="icon" href="media/pe-icon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="site-content.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="site-interactions.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261213-pc">
+  <script src="site-content.js?v=20261213-pc" defer></script>
+  <script src="script.js?v=20261213-pc" defer></script>
+  <script src="site-interactions.js?v=20261214-pc" defer></script>
 </head>
-<body>
+<body data-beta-welcome>
   <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="page-width header-inner">
@@ -47,7 +47,7 @@
         <img class="hero-image hero-image-night" src="media/diabloceratops-noite.webp" alt="" fetchpriority="low" width="1427" height="741">
       </div>
       <div class="page-width hero-inner">
-        <p class="eyebrow hero-kicker" data-i18n="hero_kicker">Para Windows e Android</p>
+        <p class="eyebrow hero-kicker" data-i18n="hero_kicker">Beta para Windows</p>
         <h1 id="hero-title">
           <span data-i18n="hero_line1">Sobreviva na</span>
           <strong data-i18n="hero_line2">pré-história.</strong>
@@ -85,6 +85,16 @@
         </div>
         <p class="sr-only" id="roster-status" aria-live="polite"></p>
         <div class="roster-grid" id="roster-grid">
+          <article class="species-card" data-diet="carnivore" data-habitat="land">
+            <div class="species-media current-species-media">
+              <img src="media/giganotosaurus-adulto.webp" width="768" height="480" alt="" loading="lazy">
+            </div>
+            <div class="species-copy">
+              <p class="species-diet" data-i18n="diet_carnivore">Carnívoro</p>
+              <h3>Giganotosaurus</h3>
+              <p data-i18n="species_giganotosaurus">Predador terrestre de grande porte. A seleção mostra o filhote, o jovem e o adulto.</p>
+            </div>
+          </article>
           <article class="species-card" data-diet="omnivore" data-habitat="water">
             <div class="species-media"><img src="media/deinocheirus.webp" width="305" height="207" alt=""></div>
             <div class="species-copy">
@@ -102,11 +112,11 @@
             </div>
           </article>
           <article class="species-card" data-diet="carnivore" data-habitat="water">
-            <div class="species-media"><img src="media/purussaurus.webp" alt="" width="378" height="86"></div>
+            <div class="species-media current-species-media"><img src="media/purussaurus-adulto.webp" alt="" width="768" height="480" loading="lazy"></div>
             <div class="species-copy">
               <p class="species-diet" data-i18n="diet_carnivore">Carnívoro</p>
               <h3>Purussaurus</h3>
-              <p data-i18n="species_purussaurus">Predador semiaquático que embosca e transporta presas com o bote.</p>
+              <p data-i18n="species_purussaurus">Predador semiaquático de emboscada. A versão adulta atual tem placas dorsais e escamas mais definidas.</p>
             </div>
           </article>
           <article class="species-card" data-diet="carnivore" data-habitat="land">
@@ -149,14 +159,6 @@
               <p data-i18n="species_camarasaurus">Saurópode de pescoço longo e grande porte.</p>
             </div>
           </article>
-          <article class="species-card" data-diet="carnivore" data-habitat="land">
-            <div class="species-media"><img src="media/carnotaurus.webp" alt="" width="390" height="148" loading="lazy"></div>
-            <div class="species-copy">
-              <p class="species-diet" data-i18n="diet_carnivore">Carnívoro</p>
-              <h3>Carnotaurus</h3>
-              <p data-i18n="species_carnotaurus">Predador terrestre reconhecível pelos chifres acima dos olhos.</p>
-            </div>
-          </article>
           <article class="species-card" data-diet="herbivore" data-habitat="land">
             <div class="species-media species-media-diabloceratops">
               <img src="media/diabloceratops-adulto.webp" width="720" height="440" loading="lazy"
@@ -193,12 +195,12 @@
         <article class="news-card news-card-featured">
           <a href="dezembro-2026.html">
             <div class="news-cover december-cover">
-              <img src="media/diabloceratops-adulto.webp" width="720" height="440" alt="" loading="lazy">
+              <img src="media/giganotosaurus-adulto.webp" width="768" height="480" alt="" loading="lazy">
               <time datetime="2026-12" data-i18n="dec_date">Dezembro de 2026</time>
             </div>
             <div class="news-copy">
-              <h3 data-i18n="dec_title">Diabloceratops jogável, novo T‑Rex e Tylosaurus</h3>
-              <p data-i18n="dec_summary">Veja o Diabloceratops adulto, o novo visual do T‑Rex e o Tylosaurus. A atualização também traz o teste de carcaça do Ceratosaurus e a beta para Android.</p>
+              <h3 data-i18n="dec_title">Giganotosaurus jogável e clima em evolução</h3>
+              <p data-i18n="dec_summary">O Giganotosaurus chega à seleção com três fases de crescimento. Dezembro também traz melhorias nas noites, nas nevascas e nos meteoros, além do novo visual adulto do Purussaurus.</p>
               <span class="text-link" aria-hidden="true" data-i18n="dec_read">Ler a atualização</span>
             </div>
           </a>

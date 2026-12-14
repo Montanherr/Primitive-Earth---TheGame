@@ -66,60 +66,58 @@ function setupGallery(dialog) {
   });
 }
 
-setupGallery(document.getElementById("gallery-viewer"));
-
 function setupBetaWelcome() {
+  const triggers = [...document.querySelectorAll(".header-beta, [data-beta-dialog]")];
+  if (!triggers.length) return;
+
   const dialog = document.createElement("dialog");
   if (typeof dialog.showModal !== "function") return;
 
-  const seenKey = "primitive-earth-beta-welcome-seen";
-  const triggers = [...document.querySelectorAll(".header-beta, [data-beta-dialog]")];
   let opener;
   let pressedBackdrop = false;
-
   dialog.id = "beta-welcome";
   dialog.className = "beta-welcome";
   dialog.setAttribute("aria-labelledby", "beta-welcome-title");
   dialog.setAttribute("aria-describedby", "beta-welcome-intro");
-  dialog.innerHTML = `
-    <div class="beta-welcome-content">
-      <header class="beta-welcome-header">
-        <h2 id="beta-welcome-title" data-i18n="beta_page_title"></h2>
-        <form method="dialog">
-          <button class="button button-ghost beta-welcome-close" data-i18n="beta_close" autofocus></button>
-        </form>
-        <p id="beta-welcome-intro" data-i18n="beta_page_intro"></p>
-      </header>
-      <div class="beta-details">
-        <section class="beta-download-card" aria-labelledby="beta-welcome-pc">
-          <h3 id="beta-welcome-pc" data-i18n="beta_pc_title"></h3>
-          <p data-i18n="beta_pc_summary"></p>
-          <a class="button button-primary" href="https://drive.google.com/file/d/1nBqEXSZY1ZQHE2z1BVyZhEoYeQxJ0aDN/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="beta_pc_download"></a>
-        </section>
-        <section class="beta-download-card" aria-labelledby="beta-welcome-mobile">
-          <h3 id="beta-welcome-mobile" data-i18n="beta_mobile_title"></h3>
-          <p data-i18n="beta_mobile_summary"></p>
-          <a class="button button-primary" href="https://drive.google.com/file/d/15ozylxpcVS560FdGAzYCfte-5dkhMYZr/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="beta_mobile_download"></a>
-        </section>
-      </div>
-      <section class="beta-shortcuts" aria-labelledby="beta-welcome-shortcuts">
-        <h3 id="beta-welcome-shortcuts" data-i18n="beta_shortcuts_title"></h3>
-        <dl>
-          <div><dt><kbd>F4</kbd></dt><dd data-i18n="beta_shortcut_quakes"></dd></div>
-          <div><dt><kbd>F8</kbd> <kbd>F9</kbd> <kbd>F10</kbd></dt><dd data-i18n="beta_shortcut_weather"></dd></div>
-        </dl>
-      </section>
-      <footer class="beta-welcome-footer">
-        <p data-i18n="beta_thank_feedback"></p>
-        <div class="beta-links">
-          <a class="text-link" href="beta.html#beta-install" data-beta-guide data-i18n="beta_install_title"></a>
-          <a class="text-link" href="https://discord.gg/Faqd3YSav" target="_blank" rel="noopener noreferrer" data-i18n="beta_discord"></a>
-        </div>
-      </footer>
-    </div>`;
+  dialog.innerHTML = [
+    '<div class="beta-welcome-content">',
+    '  <header class="beta-welcome-header">',
+    '    <h2 id="beta-welcome-title" data-i18n="beta_welcome_title">Jogue Primitive Earth</h2>',
+    '    <form method="dialog">',
+    '      <button class="button button-ghost beta-welcome-close" data-i18n="beta_close" autofocus>Fechar</button>',
+    '    </form>',
+    '    <p id="beta-welcome-intro" data-i18n="beta_page_intro">Baixe Primitive Earth para Windows e teste a sobrevivência pré-histórica em modo solo ou multiplayer.</p>',
+    '  </header>',
+    '  <div class="beta-pc-card beta-welcome-download">',
+    '    <h3 data-i18n="beta_pc_title">Windows · 64 bits</h3>',
+    '    <a class="button button-primary" href="https://drive.google.com/file/d/1bL9Ml2GOmiElxwNRMOTJxXyQQecpLeLW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" data-i18n="beta_pc_download">Baixar para Windows</a>',
+    '  </div>',
+    '  <section class="beta-shortcuts" aria-labelledby="beta-welcome-shortcuts">',
+    '    <h3 id="beta-welcome-shortcuts" data-i18n="beta_shortcuts_title">Comandos de teste no PC</h3>',
+    '    <dl>',
+    '      <div><dt><kbd>F4</kbd></dt><dd data-i18n="beta_shortcut_quakes">Ativa terremotos.</dd></div>',
+    '      <div><dt><kbd>F8</kbd> <kbd>F9</kbd> <kbd>F10</kbd></dt><dd data-i18n="beta_shortcut_weather">Acionam funções de teste do clima e do vulcão.</dd></div>',
+    '    </dl>',
+    '  </section>',
+    '  <footer class="beta-welcome-footer">',
+    '    <div class="beta-links">',
+    '      <a class="text-link" href="beta.html#beta-install" data-beta-guide data-i18n="beta_install_title">Como instalar</a>',
+    '      <a class="text-link" href="https://discord.gg/Faqd3YSav" target="_blank" rel="noopener noreferrer" data-i18n="beta_discord">Enviar feedback no Discord</a>',
+    '    </div>',
+    '  </footer>',
+    '</div>',
+  ].join("\n");
 
-  for (const element of dialog.querySelectorAll("[data-i18n]")) {
-    element.textContent = getTranslation(element.dataset.i18n);
+  if (typeof getTranslation === "function") {
+    for (const element of dialog.querySelectorAll("[data-i18n]")) {
+      const key = element.dataset.i18n;
+      try {
+        const translation = getTranslation(key);
+        if (translation && translation !== key) element.textContent = translation;
+      } catch {
+        // Keep the original copy when the optional translation script is unavailable.
+      }
+    }
   }
   document.body.append(dialog);
 
@@ -127,11 +125,6 @@ function setupBetaWelcome() {
     if (dialog.open) return;
     opener = trigger;
     dialog.showModal();
-    try {
-      localStorage.setItem(seenKey, "1");
-    } catch {
-      // The dialog is still usable when browser settings block storage.
-    }
   }
 
   for (const trigger of triggers) {
@@ -155,17 +148,14 @@ function setupBetaWelcome() {
     opener?.focus({ preventScroll: true });
   });
 
-  let seen = false;
-  try {
-    seen = localStorage.getItem(seenKey) === "1";
-  } catch {
-    // When storage is unavailable, the welcome appears on the next visit.
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (document.body.hasAttribute("data-beta-welcome") && (!location.hash || navigation?.type === "reload")) {
+    open(triggers[0]);
   }
-  const reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
-  if (!seen || reloaded) open(triggers[0]);
 }
 
 setupBetaWelcome();
+
 
 function setupHeroScenes(hero) {
   if (!hero) return;
@@ -219,3 +209,4 @@ function setupHeroScenes(hero) {
 }
 
 setupHeroScenes(document.querySelector(".hero"));
+setupGallery(document.getElementById("gallery-viewer"));

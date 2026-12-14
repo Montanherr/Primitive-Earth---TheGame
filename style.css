@@ -406,3 +406,73 @@ html:has(.beta-welcome[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .december-carcass-grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* Windows beta and December release */
+.beta-pc-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 30px;
+  align-items: center;
+}
+.beta-pc-card p { margin-top: 8px; max-width: 53ch; }
+.beta-welcome { width: min(640px, calc(100% - 28px)); }
+.beta-welcome-download {
+  margin-block: 20px;
+  padding: 15px 17px;
+  border: 1px solid #64583c;
+  border-radius: 5px;
+  background: var(--raised);
+}
+.beta-welcome-footer { font-size: .83rem; }
+.current-species-media { padding: 1px 10px 3px; }
+.current-species-media img { object-position: center; }
+.release-model {
+  background: radial-gradient(ellipse at 55% 47%, #3f493b, #21291f 62%, #141b14);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.release-model-water {
+  margin-top: 16px;
+  background: radial-gradient(ellipse at 54% 58%, #35524a, #1c332c 62%, #15221e);
+}
+.release-model img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2.6;
+  object-fit: cover;
+}
+.december-heading h1 { font-size: clamp(2.45rem, 5vw, 4.6rem); }
+.release-stages, .release-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.release-stages figure, .release-features > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--raised);
+}
+.release-stages img { width: 100%; height: auto; }
+.release-stages figcaption {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: .83rem;
+  font-weight: 700;
+}
+.release-features > div { padding: 15px; }
+.release-features h3 { color: var(--accent); font-size: 1.55rem; }
+.release-features p { font-size: .92rem; }
+.release-earlier { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+@media (max-width: 650px) {
+  .release-features, .beta-pc-card { grid-template-columns: minmax(0, 1fr); }
+  .beta-welcome-download .button { width: 100%; }
+}
+@media (max-width: 380px) {
+  .release-stages { gap: 6px; }
+  .release-stages figcaption { padding-inline: 6px; }
+}
