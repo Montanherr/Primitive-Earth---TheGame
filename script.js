@@ -205,7 +205,7 @@ On Discord you can:
 
 You can also follow development videos on YouTube:
 
-https://www.youtube.com/@primitive-earth
+https://www.youtube.com/@PrimitiveEarthOficial
 
 Thank you for following Primitive Earth from the beginning.
 
@@ -424,7 +424,7 @@ No Discord você poderá:
 
 Você também pode acompanhar os vídeos do desenvolvimento no YouTube:
 
-https://www.youtube.com/@primitive-earth
+https://www.youtube.com/@PrimitiveEarthOficial
 
 Obrigado por acompanhar Primitive Earth desde o começo.
 
@@ -643,7 +643,7 @@ En Discord podrás:
 
 También puedes seguir los vídeos del desarrollo en YouTube:
 
-https://www.youtube.com/@primitive-earth
+https://www.youtube.com/@PrimitiveEarthOficial
 
 Gracias por seguir Primitive Earth desde el principio.
 
@@ -736,7 +736,7 @@ const discordUrl =
   "https://discord.gg/Faqd3YSav";
 
 const youtubeUrl =
-  "https://www.youtube.com/@primitive-earth";
+  "https://www.youtube.com/@PrimitiveEarthOficial";
 
 
 // ==========================================================

@@ -90,7 +90,7 @@ function setupBetaWelcome() {
     '  </header>',
     '  <div class="beta-pc-card beta-welcome-download">',
     '    <h3 data-i18n="beta_pc_title">Windows · 64 bits</h3>',
-    '    <a class="button button-primary" href="https://drive.google.com/file/d/1bL9Ml2GOmiElxwNRMOTJxXyQQecpLeLW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" data-i18n="beta_pc_download">Baixar para Windows</a>',
+    '    <a class="button button-primary" href="https://drive.google.com/file/d/1cpbH1Oz7dcpqI5c_x7c6j1RlrgXk-ahi/view?usp=drive_link" target="_blank" rel="noopener noreferrer" data-i18n="beta_pc_download">Baixar para Windows</a>',
     '  </div>',
     '  <section class="beta-shortcuts" aria-labelledby="beta-welcome-shortcuts">',
     '    <h3 id="beta-welcome-shortcuts" data-i18n="beta_shortcuts_title">Comandos de teste no PC</h3>',
@@ -210,3 +210,20 @@ function setupHeroScenes(hero) {
 
 setupHeroScenes(document.querySelector(".hero"));
 setupGallery(document.getElementById("gallery-viewer"));
+
+// Keep the direct link usable until the visitor requests the embedded player.
+const teaser = document.querySelector("[data-teaser]");
+teaser?.addEventListener("click", (event) => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const videoId = new URL(teaser.href).searchParams.get("v");
+  if (!videoId) return;
+  event.preventDefault();
+  const player = document.createElement("iframe");
+  player.title = getTranslation("dec_teaser");
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.allowFullscreen = true;
+  player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&playsinline=1&rel=0`;
+  teaser.replaceWith(player);
+  player.focus({ preventScroll: true });
+});

@@ -381,7 +381,7 @@ html:has(.beta-welcome[open]) { overflow: hidden; }
   .news-grid-monthly { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .news-grid-monthly .news-card:not(.news-card-featured) :is(h2, h3) { font-size: clamp(2rem, 3vw, 2.6rem); }
 }
-.december-cover { background: #545c64; }
+.december-cover { background: radial-gradient(ellipse at center, #484f39, #1a2117 80%); }
 .december-cover > img { object-fit: contain; object-position: center; }
 .december-hero { margin-top: 30px; }
 .december-hero img { max-width: 900px; }
@@ -475,4 +475,83 @@ html:has(.beta-welcome[open]) { overflow: hidden; }
 @media (max-width: 380px) {
   .release-stages { gap: 6px; }
   .release-stages figcaption { padding-inline: 6px; }
+}
+
+/* December article and adult selection portraits */
+.december-heading h1 { text-wrap: balance; }
+.december-adult { padding: 0; }
+.december-adult img { object-fit: contain; object-position: center; }
+.december-teaser { margin: 30px auto 0; }
+.teaser-player, .teaser-poster {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at 51% 50%, #426257, #203931 56%, #0c1715 95%);
+  border-radius: 6px;
+}
+.teaser-player iframe, .teaser-poster img {
+  width: 100%; height: 100%; display: block; border: 0; border-radius: inherit;
+}
+.teaser-poster img { position: absolute; inset: 0; object-fit: cover; filter: drop-shadow(0 15px 14px #0b120e80); }
+.teaser-action {
+  position: absolute; inset: auto 0 0; display: flex; gap: 14px; align-items: center;
+  padding: 12% clamp(15px, 4vw, 34px) clamp(15px, 4vw, 32px);
+  background: linear-gradient(transparent, #0a110edf); border-radius: inherit;
+  font: 700 clamp(1.3rem, 3.5vw, 2rem)/1.05 var(--display); color: var(--text);
+}
+.teaser-action svg { color: var(--accent); width: clamp(32px, 5vw, 48px); height: auto; flex: none; }
+.teaser-poster:is(:hover,:focus-visible) svg { color: white; }
+.december-teaser figcaption {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
+  padding-block: 12px 16px; border-bottom: 1px solid var(--line);
+}
+.december-teaser .eyebrow { margin: 0; }
+.december-body { grid-template-columns: minmax(0,1fr); }
+.december-body .release-model { margin-top: 15px; }
+.december-body .release-model img {
+  object-fit: contain; aspect-ratio: 2.15; border: none; filter: drop-shadow(0 10px 10px #080c0859);
+}
+.december-body .release-model figcaption {
+  margin: 0; padding: 9px 16px; color: var(--text); background: #0b100e66;
+}
+.december-body .release-model figcaption span { color: var(--accent); }
+@media (max-width: 600px) {
+  .december-heading h1 { font-size: clamp(1.85rem, 8vw, 2.7rem); }
+  .december-teaser .eyebrow { font-size: .63rem; letter-spacing: .08em; }
+  .december-teaser .text-link { font-size: .78rem; }
+  .december-body .release-model img { aspect-ratio: 16 / 9; }
+  .teaser-player, .teaser-poster { min-height: 200px; }
+  .teaser-player iframe { position: absolute; inset: 0; }
+}
+@media (min-width: 761px) and (max-width: 925px) {
+  .header-inner, .main-nav, .header-actions { gap: 12px; }
+  .header-inner .brand { font-size: 1.3rem; }
+  .main-nav a { font-size: .78rem; }
+  .news-card-featured .news-cover { width: 100%; aspect-ratio: auto; }
+}
+@media (max-width: 475px) {
+  .news-intro h1 { font-size: clamp(2rem, 9.5vw, 2.8rem); }
+  .main-nav { flex-wrap: wrap; row-gap: 5px; }
+  .article-heading h1, .news-copy :is(h2,h3) { overflow-wrap: anywhere; }
+}
+.december-page { padding-top: clamp(26px, 4vw, 54px); }
+.december-page .article-page { max-width: 1184px; }
+.december-body { max-width: 880px; }
+.december-body .release-land { background: radial-gradient(ellipse at 53% 54%, #676449, #363d2e 60%, #141b14); }
+.species-card[data-habitat="land"] .december-adult {
+  background: radial-gradient(ellipse at 52% 55%, #666346, #323a29 68%, #192217);
+}
+@media (min-width: 960px) {
+  .december-intro {
+    display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+    gap: clamp(28px, 4vw, 60px); align-items: center;
+  }
+  .december-intro h1 { font-size: clamp(2.45rem, 4.4vw, 3.95rem); line-height: 1.02; }
+  .december-teaser { width: 100%; margin: 0; }
+  .december-body { margin-top: 48px; }
+  .december-teaser figcaption { border-bottom: none; padding-bottom: 0; }
+}
+@media (min-width: 761px) {
+  .news-card-featured .december-cover { width: 100%; aspect-ratio: auto; }
 }
